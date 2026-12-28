@@ -29,3 +29,4 @@ memo.cpp
 region_alloc.h
 src/region_alloc_backup.cpp
 arenix_bench
+arenix_sizes_bench

@@ -135,3 +135,46 @@ In this benchmark workload, Arenix demonstrated lower allocation latency and sub
 Arenix benefits from bump-pointer allocation and bulk memory reset. The comparison uses different release strategies: one bulk reset for Arenix versus individual free operations for malloc.
 
 These results are preliminary and specific to the tested machine and workload. Further repeated measurements and additional workloads are required before drawing general performance conclusions.
+
+
+
+## Benchmark 2: Allocation Size Comparison
+
+### Configuration
+
+- Target allocation volume: 8 MiB per round
+- Rounds: 10
+- Initial Arenix capacity: 16 MiB
+- Allocation alignment: 16 bytes
+
+### Results
+
+| Block Size | Allocations/Round | Arenix (ns) | malloc (ns) |
+|---:|---:|---:|---:|
+| 16 B | 524,288 | 5.01 | 15.75 |
+| 64 B | 131,072 | 11.19 | 12.62 |
+| 256 B | 32,768 | 21.01 | 19.66 |
+| 1 KB | 8,192 | 53.58 | 52.89 |
+| 4 KB | 2,048 | 144.50 | 36.28 |
+
+### Reset Performance
+
+| Block Size | Arenix Reset Time |
+|---:|---:|
+| 16 B | 0.09 µs |
+| 64 B | 0.12 µs |
+| 256 B | 0.08 µs |
+| 1 KB | 0.06 µs |
+| 4 KB | 0.04 µs |
+
+### Memory Statistics
+
+Every workload used one chunk, with 8,388,608 bytes used and 16,777,352 bytes reserved.
+
+### Observations
+
+Arenix performed particularly well for small allocations of 16 and 64 bytes. At 256 bytes and above, its allocation latency approached or exceeded the standard malloc baseline. The largest tested allocation size, 4 KB, showed a substantial performance disadvantage for Arenix.
+
+The results suggest that allocation size influences the performance of the current implementation. Further profiling and repeated measurements are needed to identify the causes.
+
+These are preliminary measurements from one machine and one benchmark configuration. They should not be treated as universal performance claims.
