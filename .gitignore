@@ -1,0 +1,30 @@
+# Build directories
+build/
+conformance_build/
+
+# Compiled files
+*.o
+*.a
+arenix_test
+capacity_test
+growth_test
+marker_test
+marker_stats_test
+nested_marker_test
+reset_marker_test
+memo
+
+# Downloaded archives
+*.zip
+*:Zone.Identifier
+
+# Temporary local tests and backups
+capacity_test.cpp
+growth_test.cpp
+marker_test.cpp
+marker_stats_test.cpp
+nested_marker_test.cpp
+reset_marker_test.cpp
+memo.cpp
+region_alloc.h
+src/region_alloc_backup.cpp
