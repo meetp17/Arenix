@@ -178,3 +178,31 @@ Arenix performed particularly well for small allocations of 16 and 64 bytes. At 
 The results suggest that allocation size influences the performance of the current implementation. Further profiling and repeated measurements are needed to identify the causes.
 
 These are preliminary measurements from one machine and one benchmark configuration. They should not be treated as universal performance claims.
+
+
+## Benchmark 3: Dynamic Region Growth
+
+### Configuration
+
+- Total allocation volume: 8 MiB
+- Allocation size: 64 bytes
+- Number of rounds: 10
+- Allocations per round: 131,072
+
+### Results
+
+| Metric | 64 KB Initial Capacity | 16 MB Initial Capacity |
+|---|---:|---:|
+| Average allocation time | 13.70 ns | 23.98 ns |
+| Bytes used | 8,388,608 | 8,388,608 |
+| Bytes reserved | 16,712,040 | 16,777,352 |
+| Chunk count | 8 | 1 |
+| Slow paths | 7 | 0 |
+
+### Observations
+
+The 64 KB configuration dynamically expanded to eight chunks while accommodating the 8 MiB workload. The 16 MB configuration completed the workload using one chunk without entering the slow path.
+
+In this particular run, the smaller initial-capacity configuration recorded a lower average allocation time. This is an observation, not evidence that smaller initial capacities are generally faster. Repeated controlled measurements are required to investigate the timing difference.
+
+This benchmark demonstrates the allocator's dynamic growth behavior and provides initial measurements of its allocation overhead.

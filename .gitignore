@@ -30,3 +30,4 @@ region_alloc.h
 src/region_alloc_backup.cpp
 arenix_bench
 arenix_sizes_bench
+arenix_growth_bench
