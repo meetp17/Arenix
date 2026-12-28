@@ -28,3 +28,4 @@ reset_marker_test.cpp
 memo.cpp
 region_alloc.h
 src/region_alloc_backup.cpp
+arenix_bench

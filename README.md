@@ -99,4 +99,39 @@ Systems Programming · Operating Systems · Computer Architecture · Memory Mana
 
 ## Author
 
-Meet
+## Performance Benchmark
+
+### Benchmark Configuration
+
+| Parameter | Value |
+|---|---:|
+| Allocations per round | 100,000 |
+| Allocation size | 64 bytes |
+| Number of rounds | 30 |
+| Total allocations | 3,000,000 |
+| Arenix initial capacity | 16 MB |
+
+### Initial Results
+
+| Metric | Arenix | Standard allocator |
+|---|---:|---:|
+| Allocation time | 7.69 ns/allocation | 12.85 ns/allocation |
+| Release time | 0.17 µs/batch | 12.07 ns/allocation |
+| Combined batch cost | 7.69 ns/allocation | 24.92 ns/allocation |
+
+### Memory Statistics
+
+| Metric | Result |
+|---|---:|
+| Bytes requested | 6,400,000 |
+| Bytes used | 6,400,000 |
+| Bytes reserved | 16,777,352 |
+| Chunk count | 1 |
+
+### Initial Observation
+
+In this benchmark workload, Arenix demonstrated lower allocation latency and substantially lower combined batch cost than the standard malloc/free approach.
+
+Arenix benefits from bump-pointer allocation and bulk memory reset. The comparison uses different release strategies: one bulk reset for Arenix versus individual free operations for malloc.
+
+These results are preliminary and specific to the tested machine and workload. Further repeated measurements and additional workloads are required before drawing general performance conclusions.
