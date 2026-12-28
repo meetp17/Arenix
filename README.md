@@ -241,3 +241,34 @@ The benchmark demonstrates that Arenix supports repeated checkpoint creation and
 The average combined checkpoint and rewind time was 97.90 ns per cycle. The allocation loop averaged 6.26 ns per allocation.
 
 These are preliminary measurements from one machine. Clock measurement overhead, compiler optimizations and workload characteristics can influence the results. Further controlled testing is required for precise performance conclusions.
+
+
+## Benchmark 5: Memory Usage and Reset Behaviour
+
+### Configuration
+
+- Total allocation volume: 8 MiB
+- Allocation size: 64 bytes
+- Number of rounds: 30
+- Configuration A: 64 KB initial capacity
+- Configuration B: 16 MB initial capacity
+
+### Results
+
+| Metric | 64 KB Initial Capacity | 16 MB Initial Capacity |
+|---|---:|---:|
+| Average reset time | 4,645.87 ns | 43.2 ns |
+| Chunks before reset | 8 | 1 |
+| Chunks after reset | 1 | 1 |
+| Reserved before reset | 16,712,040 bytes | 16,777,352 bytes |
+| Reserved after reset | 65,672 bytes | 16,777,352 bytes |
+
+### Observations
+
+The 64 KB configuration expanded to eight chunks to accommodate the 8 MiB workload. After `ra_reset()`, seven additional chunks were released, leaving the original chunk available for reuse.
+
+The 16 MB configuration required only one chunk. Reset cleared its allocation state without releasing the retained chunk.
+
+The measured reset time was higher for the growing configuration because it had additional chunks to release. These results demonstrate Arenix's ability to reclaim dynamically allocated chunks during reset.
+
+These are preliminary measurements from one machine. Reserved bytes represent allocator-reported reserved memory, not the process's actual resident memory (RSS). Timing results may vary with system conditions and should be validated through repeated controlled experiments.

@@ -32,3 +32,4 @@ arenix_bench
 arenix_sizes_bench
 arenix_growth_bench
 arenix_marker_bench
+arenix_reset_bench
