@@ -206,3 +206,38 @@ The 64 KB configuration dynamically expanded to eight chunks while accommodating
 In this particular run, the smaller initial-capacity configuration recorded a lower average allocation time. This is an observation, not evidence that smaller initial capacities are generally faster. Repeated controlled measurements are required to investigate the timing difference.
 
 This benchmark demonstrates the allocator's dynamic growth behavior and provides initial measurements of its allocation overhead.
+
+
+## Benchmark 4: Checkpoint and Rewind Performance
+
+### Configuration
+
+- Number of checkpoint cycles: 10,000
+- Allocations per cycle: 32
+- Allocation size: 64 bytes
+- Allocation alignment: 16 bytes
+- Initial region capacity: 16 MiB
+
+### Results
+
+| Operation | Average Time |
+|---|---:|
+| Checkpoint creation (`ra_mark`) | 46.75 ns |
+| Allocation (`ra_alloc`) | 6.26 ns |
+| Rewind (`ra_rewind`) | 51.15 ns |
+
+### Total Timings
+
+| Measurement | Result |
+|---|---:|
+| All checkpoint operations | 467.48 µs |
+| All rewind operations | 511.54 µs |
+| Checksum | 4,960,000 |
+
+### Observations
+
+The benchmark demonstrates that Arenix supports repeated checkpoint creation and rewind operations with low measured overhead.
+
+The average combined checkpoint and rewind time was 97.90 ns per cycle. The allocation loop averaged 6.26 ns per allocation.
+
+These are preliminary measurements from one machine. Clock measurement overhead, compiler optimizations and workload characteristics can influence the results. Further controlled testing is required for precise performance conclusions.

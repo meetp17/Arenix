@@ -31,3 +31,4 @@ src/region_alloc_backup.cpp
 arenix_bench
 arenix_sizes_bench
 arenix_growth_bench
+arenix_marker_bench
